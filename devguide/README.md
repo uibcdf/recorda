@@ -6,6 +6,9 @@ This directory is the entry point for developers and agents working on Recorda. 
 
 ## Read first
 
+[Issue tracking](ISSUE_TRACKING.md) lists the private Forgejo tracker,
+the historical GitHub mappings and the items awaiting recovery.
+
 [Diagnostic setup decision](DIAGNOSTIC_SETUP.md) records #29's retained safe
 baseline, registration/emission distinction and optional receiving dispositions.
 

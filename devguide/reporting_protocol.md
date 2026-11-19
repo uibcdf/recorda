@@ -1,5 +1,8 @@
 # Recorda reporting protocol
 
+Use the [issue tracking inventory](ISSUE_TRACKING.md) to resolve historical
+GitHub references and continue imported internal work in Forgejo.
+
 Follow the canonical MOLI protocol:
 https://github.com/uibcdf/moli/blob/main/devguide/governance/reporting_protocol.md
 
