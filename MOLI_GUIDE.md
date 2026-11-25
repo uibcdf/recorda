@@ -1,12 +1,13 @@
 <!--
 CANONICAL MOLI GUIDE — component copies should remain synchronized.
-Canonical source: https://github.com/uibcdf/moli/blob/main/MOLI_GUIDE.md
+Canonical source: https://git.uibcdf.org/MolI/MolI/src/branch/main/MOLI_GUIDE.md
 Platform architecture: https://github.com/uibcdf/moli/tree/main/architecture_1.0
 -->
 
 # MOLI component guide
 
 This guide defines the shared governance rules for components of the MOLI platform.
+Consult the [MolI Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md) for the current development, issue and publication destinations.
 
 ## Where governance lives
 
@@ -28,6 +29,12 @@ The authoritative registry is `moli.toml`. Initial MOLI components are:
 
 Scientific Context is a conceptual grouping of Sabueso, Praxis, and Nextia; it is not a separate component repository.
 
+The maintained [current responsibility map](https://github.com/uibcdf/moli/blob/main/devguide/governance/component_responsibilities.md)
+receives member identity changes without rewriting frozen architecture. BindingMT
+is the continuing MolSysSuite component for modeling and characterizing molecular
+binding, formerly DockingMT. Accepted future domain is distinct from qualified
+engine/API support; MolSysSuite retains member registration and adoption.
+
 MolSysSuite is a MOLI component **with delegated internal governance**. MOLI governs MolSysSuite at the platform boundary. `uibcdf/molsyssuite` is the normative owner of its members' engineering and modeling policies, contracts, adoption, releases, and enforcement. MOLI engineering rules for direct components do not automatically become member rules; MolSysSuite remains responsible for platform contracts it owes to MOLI.
 
 ## Ownership rule
@@ -46,9 +53,9 @@ Examples:
 
 ## Reporting bugs and proposals
 
-Everyone who uses, develops, maintains or operates a MOLI component or UIBCDF support tool must communicate actionable bugs, missing capabilities, improvement opportunities and new feature proposals through the owning GitHub issue. Open a new issue or add concrete evidence to an existing one. This applies equally to Sabueso, MolSysSuite members, pytest-receptor, gh-run-receptor, the Conda build/upload and Sphinx-to-Pages actions, and future repositories. If you cannot open an issue, ask the responsible maintainer to record it. Do not leave the finding only in a chat, local workaround or downstream repository. Reporting does not promise immediate implementation. Follow [MOLI's issue-feedback rule](https://github.com/uibcdf/moli/blob/main/devguide/governance/reporting_protocol.md#universal-issue-feedback-commitment); use private security reporting for exploitable or confidential findings.
+Everyone who uses, develops, maintains or operates a MOLI component or UIBCDF support tool must communicate actionable bugs, missing capabilities, improvement opportunities and new feature proposals through an issue in the owning repository. Open a new issue or add concrete evidence to an existing one. This applies equally to Sabueso, MolSysSuite members, pytest-receptor, gh-run-receptor, the Conda build/upload and Sphinx-to-Pages actions, and future repositories. If you cannot open an issue, ask the responsible maintainer to record it. Do not leave the finding only in a chat, local workaround or downstream repository. Reporting does not promise immediate implementation. Follow [MOLI's issue-feedback rule](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/governance/reporting_protocol.md#universal-issue-feedback-commitment); use private security reporting for exploitable or confidential findings.
 
-During development, testing, scientific exploration and human conversations, surface actionable suspected defects, inconsistencies, missing capabilities and improvements, including uncertain or nonblocking findings. At a natural pause, explicitly offer the owning issue or an update to an existing one, distinguish observation from hypothesis and let the person review disclosure outside existing authorization. Act under reporting authority already granted without repeated permission. Respect declined or deferred human disclosure, retain only an authorized sanitized disposition and protect confidential material; otherwise authorized ordinary technical reporting remains due. Deliver an accepted report through an observable issue/update or explain the private route or maintainer handoff. Issue closure alone does not establish a verified fix usable in the project. Root contributor instructions carry this action and link [MOLI's human-facing feedback rule](https://github.com/uibcdf/moli/blob/main/devguide/governance/reporting_protocol.md#human-facing-issue-feedback); MolSysSuite owns adoption in its members.
+During development, testing, scientific exploration and human conversations, surface actionable suspected defects, inconsistencies, missing capabilities and improvements, including uncertain or nonblocking findings. At a natural pause, explicitly offer the owning issue or an update to an existing one, distinguish observation from hypothesis and let the person review disclosure outside existing authorization. Act under reporting authority already granted without repeated permission. Respect declined or deferred human disclosure, retain only an authorized sanitized disposition and protect confidential material; otherwise authorized ordinary technical reporting remains due. Deliver an accepted report through an observable issue/update or explain the private route or maintainer handoff. Issue closure alone does not establish a verified fix usable in the project. Root contributor instructions carry this action and link [MOLI's human-facing feedback rule](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/governance/reporting_protocol.md#human-facing-issue-feedback); MolSysSuite owns adoption in its members.
 
 Report a one-repository concern in the repository that owns it.
 
@@ -56,7 +63,72 @@ Report a shared MOLI-component/platform contract concern in `uibcdf/moli`. Cross
 
 For concerns internal to MolSysSuite, follow MolSysSuite governance rather than duplicating them in MOLI.
 
-GitHub issues are the stable identity for bugs/proposals. Durable analysis or decisions may be recorded under the owning repository's `devguide/`; small findings need no extra report.
+The owning issue is the stable identity for a bug or proposal. Durable analysis or decisions may be recorded under the owning repository's `devguide/`; small findings need no extra report.
+
+## External issue and pull-request authority
+
+Before an agent creates or publishes an issue or pull request outside MolI's
+scope or in a repository not owned by us, obtain prior explicit permission from
+either **Diego Prada Gracia** or **Liliana Marisol Moreno Vargas**. Every
+write outside the destinations defined in the MolI Git operations guide is
+external. A remote draft PR is already an external write. UIBCDF ownership
+alone does not authorize every destination. Credentials, working alongside an approver, internal direct-push
+permission and the feedback duty do not supply external publication authority.
+
+Investigate read-only, prepare the concrete report/patch locally and identify
+destination, action and disclosure for review. Without permission, retain the
+internal finding or hand it to the human. Existing explicit authorization for
+the same scope persists; a new destination or broader disclosure needs its own
+permission. Do not bypass the boundary through a fork, another agent, account,
+tool or automation. Follow the [external-publication rule](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/governance/external_publication_authority.md).
+Internal reporting and confidentiality duties remain; MolSysSuite owns member
+instruction delivery under [suite #159](https://github.com/uibcdf/molsyssuite/issues/159).
+
+## Remote inventory completeness
+
+Before declaring remote objects absent, an audit exhaustive or a new issue free
+of duplicates, establish complete acquisition for its repository/endpoint,
+filters, permissions and observation time. Follow every required page and check
+successful completion. Failed, capped, malformed or incomplete acquisition means
+partial/unknown, not empty or clean. Compact presentation may summarize complete
+evidence; a limited search/list alone cannot prove absence. Preserve endpoint
+issue/PR distinctions and safety-bound failures. Follow the [inventory rule](https://github.com/uibcdf/moli/blob/main/devguide/governance/github_inventory_integrity.md);
+component tools and MolSysSuite member adoption remain owner work.
+
+## Resource-aware execution
+
+Before expensive tests/builds/scientific jobs, load the trusted active infrastructure
+policy, estimate whole-job/child-worker demand and inspect shared resource pressure.
+Use bounded concurrency, respect scheduler/admission and actual whole-job limits,
+and preserve interactive/other-user capacity. A resource check is not a reservation.
+Monitor and reduce, defer or cancel only owned work when unsafe; report unavailable
+protections and bounded waiting honestly. Unknown demand needs a conservative probe
+or deferral, not all CPUs. No fixed host budget, site configuration or required
+UIBCDF runtime is selected. Follow the [general working rule](https://github.com/uibcdf/moli/blob/main/devguide/policies/resource_aware_execution.md)
+and [integration proposal](https://github.com/uibcdf/moli/blob/main/devguide/pending_proposals/execution_infrastructure_contract.md).
+The latter is review material, not implemented scheduling, containment or scientific
+Run/Evidence authority. MolSysSuite owns member rollout; infrastructure providers
+own host mechanisms and operational safeguards.
+
+## Discussions upkeep
+
+Every repository enables Discussions and retains Announcements, Q&A and Ideas
+with their required formats. Datasets and Benchmarks, Literature and Resources,
+and Methods and Tools are individually optional suggestions; any subset or
+purposeful local names/categories is allowed, with no exception for omission.
+Preserve useful local arrangements and history. Six categories is no universal target.
+
+Read the repository's discoverable local upkeep guide, reached from root AGENTS
+directly or through this shared guide. It explains purposes/owners, forms/thread
+contents, actual labels, source/review/reuse, answers/duplicates/corrections,
+confidentiality/authority and reciprocal issue/decision links. Accepted/deferred/
+rejected outcomes retain dates/reasons and revisit triggers. Resource arguments
+stay useful in Discussions; upkeep docs do not copy every conversation. Follow the
+[policy](https://github.com/uibcdf/moli/blob/main/devguide/governance/github_discussions.md)
+and [outline](https://github.com/uibcdf/moli/blob/main/devguide/templates/discussions.md).
+MolI's [local guide](https://github.com/uibcdf/moli/blob/main/devguide/discussions.md)
+is its implementation. Written guidance, remote settings and rendered forms need
+separate evidence; MolSysSuite owns member adoption.
 
 ## Durable instructions for development agents
 
@@ -94,10 +166,11 @@ An existing issue can carry the notice. Follow the
 
 ## UIBCDF development infrastructure supporting MOLI
 
-UIBCDF maintains four shared resources used by MOLI development. They are [registered separately from scientific components](https://github.com/uibcdf/moli/blob/main/devguide/governance/support_infrastructure.md). Use each where its boundary applies:
+UIBCDF maintains shared resources used by MOLI development. They are [registered separately from scientific components](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/governance/support_infrastructure.md). Use each where its boundary applies:
 
 | Resource | Use | Report a defect or improvement |
 | --- | --- | --- |
+| [MolI-git](https://git.uibcdf.org/MolI/MolI-git) | Operate shared Git hosting, access, backup and integration and maintain the [Git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md). | [Provider issues](https://git.uibcdf.org/MolI/MolI-git/issues) |
 | [Pytest Receptor](https://github.com/uibcdf/pytest-receptor) | Python test output for agents and CI | [Provider issues](https://github.com/uibcdf/pytest-receptor/issues) |
 | [GH Run Receptor](https://github.com/uibcdf/gh-run-receptor) | Inspect Actions run evidence | [Provider issues](https://github.com/uibcdf/gh-run-receptor/issues) |
 | [Conda build/upload action](https://github.com/uibcdf/action-build-and-upload-conda-packages) | Build and publish Conda packages | [Provider issues](https://github.com/uibcdf/action-build-and-upload-conda-packages/issues) |
@@ -111,7 +184,43 @@ MOLI owns the engineering baseline for directly governed components. Applicable 
 
 For directly governed repositories carrying the `python-package` capability, the baseline includes Python support, CI coverage, Ruff/pytest quality tooling, applicable UIBCDF support libraries, developer receptors, distribution, release-version semantics, repository badge evidence, and archival/DOI rules when applicable. MolSysSuite sets corresponding requirements for its members.
 
-Routine local development and push/PR tests for directly governed Python packages use Python 3.14, including local pytest runs. Keep the full required test matrix for every supported minor, currently 3.11–3.14. MolSysSuite sets its member rule independently in its own registry and guide. Its [development environment recipe](https://github.com/uibcdf/molsyssuite/blob/main/devtools/conda-envs/README.md) names `molsyssuite@uibcdf_3.14`; MolSysSuite governs which members are qualified for it and how to create it.
+Current public UIBCDF Python packages use `uibcdf` Conda, with `conda-forge` for
+third-party dependencies. Pytest Receptor is the sole current reviewed PyPI
+exception and retains Conda. Future additional routes need an owning decision,
+verified public package/closure and updated channel guidance; a wheel, GitHub
+Release or import does not prove PyPI availability. Local source/editable pip
+installation remains supported and distinct. This creates no unavailable public
+package claim or restriction on legitimate third-party/non-Python routes. Follow
+the [distribution policy](https://github.com/uibcdf/moli/blob/main/devguide/policies/python_distribution_policy.md#public-installation-and-truthful-claims).
+
+General runtime requirements use `provider>=X` with an evidenced consumed-API
+minimum, including optional runtime features without making them mandatory.
+Ceilings/exclusions need a concrete API/ABI/scientific/runtime/engine incompatibility
+or documented breaking boundary, an owner issue, evidence and reassessment/removal
+condition. A new version number, pre-1.0 status or absent future tests alone does
+not justify automatic next-minor caps. Preserve real Python/native/engine limits
+and exact reproducibility pins. Keep minimum-provider, current-public installed
+monitoring and fixed-cohort/release evidence distinct; admitting a version is not
+proof it works. Component teams review existing floors/caps and execute meaningful
+receiving before changing them. Follow the [runtime version rule](https://github.com/uibcdf/moli/blob/main/devguide/policies/python_distribution_policy.md#runtime-dependency-version-bounds)
+and [adoption record](https://github.com/uibcdf/moli/blob/main/devguide/governance/runtime_dependency_adoption.md).
+MolSysSuite independently owns its member rule; no new full scientific suite per
+internal push or Nextia runtime is selected by this requirement.
+
+Routine local development and push/PR tests for directly governed Python packages use Python 3.14, including local pytest runs. Keep the full required test matrix for every supported minor, currently 3.11–3.14.
+
+Use the exact Conda names `MolI_dev@<python>` for platform development and
+`MolSysSuite_dev@<python>` for suite development. `MolI@<python>` is reserved
+for production with the MolI platform, and `MolSysSuite@<python>` for production
+using only MolSysSuite tools. The suffix is the actual Python major and minor
+version, such as `3.14`. Each profile owner publishes creation and update
+instructions with its qualified recipe. MolI owns the platform profiles and
+the shared convention. MolSysSuite owns both suite profiles, its member
+adoption, and qualification. Both development profiles install participating
+MolI repositories from local checkouts. The two production profiles use
+`uibcdf` for published MolI packages. Preserve the historical `molsyssuite@uibcdf_3.14`
+prefix and receipts until a verified replacement is accepted by its owner.
+See the [Conda profile and migration guide](https://git.uibcdf.org/MolI/MolI/src/branch/main/devguide/governance/development_environments.md).
 
 During authorized direct-push development, group small local commits when a remote checkpoint is unnecessary. Match checks to the change: documentation and research evidence need applicable local checks; changed scientific or public behavior needs targeted regressions and broader checks where affected. Consider `[skip ci]` only for a locally checked push that the repository permits, with a reliable route to recover deferred code tests. Normally finish code work with an unskipped push and inspect its applicable gates on the actual head; an explicitly authorized manual run of those same exact-head gates is also valid. A skipped run is not passing evidence and cannot evade required PR checks. For admission, release or publication, every mandatory gate must actually pass for the exact candidate and required installed artifact/closure. A marker on the original producer commit does not disqualify it when the authorized manual route proves those gates against the original commit, file and digest; never rebuild the recorded file just to change its CI status. Follow [MOLI's direct-push CI decision rule](https://github.com/uibcdf/moli/blob/main/devguide/policies/python_ci_policy.md#validation-during-direct-push-development) and [candidate evidence lifecycle](https://github.com/uibcdf/moli/blob/main/devguide/policies/release_version_policy.md#candidate-evidence-lifecycle); MolSysSuite owns its member rule and recovery implementation.
 
@@ -120,6 +229,28 @@ Linux and macOS are the operating-system support baseline for public Python pack
 macOS support is currently limited to Apple Silicon (arm64). Intel-based macOS (x86_64) is not part of the supported platform matrix. Support may be reconsidered if there is demonstrated user demand. A component claims arm64 only after its own installed-package and runtime evidence; noarch packaging or a solver result alone is insufficient. MolSysSuite governs the architecture rollout for its members.
 
 Review public API contracts for ArgDigest, optional or heavy dependencies for DepDigest, user-facing diagnostics for SMonitor, and physical quantities for PyUnitWizard. Use each library where its boundary exists; record justified non-applicability or a bounded exception in the component's review issue. Follow [MOLI's support-library policy](https://github.com/uibcdf/moli/blob/main/devguide/policies/python_support_libraries_policy.md) for the exact applicability rule.
+
+## Release and package-publication notices
+
+Every new component release, including a source-only release without a package,
+and every new package publication needs a release-specific central issue notice.
+Direct components outside MolSysSuite membership report to `uibcdf/moli`;
+MolSysSuite members report to `uibcdf/molsyssuite` under their own rule. The
+release/publication maintainer records exact version, immutable source/tag and
+release URL; for actual packages include route/channel/index, subdirectory,
+filename/build/digest, producer/public verification evidence and limits. State
+source-only or pending-package scope honestly. Identify ecosystem pins and
+receiving/follow-up owners. Update the same release notice when package files
+or a later build become public.
+
+This is post-event coordination, not central pre-release permission, automatic
+dependency adoption or a new scientific test gate. Preserve immutable tags and
+files, existing candidate gates and the separate advance provider-impact notice.
+Follow the [notice policy and exception route](https://github.com/uibcdf/moli/blob/main/devguide/governance/release_publication_notices.md)
+and its [template](https://github.com/uibcdf/moli/blob/main/devguide/templates/release_publication_notice.md).
+Root contributor instructions carry the action. MolSysSuite owns member
+delivery under [suite #129](https://github.com/uibcdf/molsyssuite/issues/129);
+central policy delivery does not establish component adoption or future compliance.
 
 ## Temporary development resources
 
@@ -174,7 +305,7 @@ Cross-repository reports must not disclose confidential DiscoveryProjects, propr
 
 ## MolSysSuite internal governance
 
-MolSysSuite's status as a MOLI component does not transfer governance of MolSysMT, TopoMT, MolSysViewer, DockingMT, or other MolSysSuite members to MOLI.
+MolSysSuite's status as a MolI component does not transfer governance of MolSysMT, TopoMT, MolSysViewer, BindingMT, or other MolSysSuite members to MolI.
 
 ```text
 MOLI
