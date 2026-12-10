@@ -95,6 +95,33 @@ def fields(values, *, reference_adapters=None):
     return result
 
 
+def declared_output(value, name):
+    """Capture an explicitly projected JSON value with the same scalar/redaction rules."""
+    remaining = 4096
+
+    def visit(item, key, depth):
+        nonlocal remaining
+        remaining -= 1
+        if remaining < 0 or depth > 8:
+            raise OverflowError
+        if _SENSITIVE.search(key):
+            return _omit("sensitive_name")
+        if type(item) in (list, tuple):
+            if len(item) > remaining:
+                raise OverflowError
+            return [visit(child, "", depth + 1) for child in item]
+        if type(item) is dict:
+            if len(item) > 64 or any(type(k) is not str or not 0 < len(k) <= 256 for k in item):
+                raise OverflowError
+            return {k: visit(child, k, depth + 1) for k, child in item.items()}
+        return capture(item, key)
+
+    try:
+        return visit(value, name, 0)
+    except OverflowError:
+        return _omit("oversized_value")
+
+
 def label(value):
     if type(value) is not str or not value or len(value) > 256:
         raise ValueError("names must be nonempty strings of at most 256 characters")

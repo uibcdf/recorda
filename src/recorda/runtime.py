@@ -12,7 +12,7 @@ from threading import RLock
 from uuid import uuid4
 
 from ._recovery import advise
-from .capture import capture, exception_reference, fields, label
+from .capture import capture, declared_output, exception_reference, fields, label
 from .policy import CapturePolicy
 
 _ACTIVE = ContextVar("recorda_session", default=None)
@@ -125,6 +125,7 @@ class RecordingSession:
         if _ACTIVE.get() is not None and not allow_nested:
             raise RuntimeError("a recording session is already active in this context")
         self._used = True
+        self.path = self.path.absolute()
         fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         self._file = os.fdopen(fd, "wb", buffering=0)
         coverage = {"mode": "declared_boundaries", "known_gaps": self.gaps}
@@ -244,7 +245,7 @@ class ExcludedOperation:
         self._used = self._active = True
         return self
 
-    def output(self, name, value):
+    def output(self, name, value, *, structured=False):
         if not self._active or self.session._file is None:
             raise RuntimeError("outputs require an active operation")
         label(name)
@@ -300,7 +301,7 @@ class Operation:
         self._active = True
         return self
 
-    def output(self, name, value):
+    def output(self, name, value, *, structured=False):
         if not self._active or self.session._file is None:
             raise RuntimeError("outputs require an active operation")
         name = label(name)
@@ -310,7 +311,11 @@ class Operation:
             "operation_output",
             operation_id=self.id,
             name=name,
-            value=capture(value, name, reference_adapters=self.session._reference_adapters),
+            value=(
+                declared_output(value, name)
+                if structured
+                else capture(value, name, reference_adapters=self.session._reference_adapters)
+            ),
         )
 
     def __exit__(self, exc_type, error, traceback):

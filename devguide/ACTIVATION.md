@@ -30,6 +30,53 @@ calls; the prototype records only instrumented or explicitly declared boundaries
 be created with `recorda.session(...)` or `RecordingSession(...)`, then started with
 `session.start()`. Existing journal paths are never overwritten; sessions are single-use.
 
+## Returning a record for a single call
+
+A library can expose the keyword-only option `return_recorda=False` on a
+scientific operation. Use one boundary around the work, including validation,
+and wrap the native result after that boundary finishes.
+
+```python
+def analyze(samples, *, return_recorda=False):
+    with recorda.call(
+        "example.analyze", profile="scientific_analysis", return_recorda=return_recorda
+    ) as run:
+        result = compute(samples)
+        run.output("sample_count", len(samples))
+    return run.result(result)
+```
+
+Ordinary calls participate in an active notebook session. Asking for the
+record returns `(native_result, OperationRecord)`. The view contains the
+requested operation and its declared descendants in start order. Its status
+is the outcome of the root call. Each child retains its own outcome. Nested
+requests share journal IDs. A filtered root returns an empty view with
+`status="excluded_by_policy"` and `operation_id=None`. Detail switches apply
+equally to explicit scientific facts and captured provider observations.
+
+An isolated request creates an exclusive JSONL journal under
+`RECORDA_JOURNAL_DIR`, defaulting to `$XDG_STATE_HOME/recorda/journals` or
+`~/.local/state/recorda/journals`. The caller owns journal retention.
+Use `view.journal_path` for local recovery and `view.to_json()` for a portable
+snapshot. A scientific exception carries a note with the journal path and
+recorded operation ID. Use `recorda.inspect_operation(path, operation_id)`
+after an exception or `recorda.inspect(path)` to discover interrupted calls.
+
+`run.step(name)` declares a methodological child with the same profile.
+`run.output(name, value, structured=True)` stores an explicitly projected
+tree of simple fields. Existing scalar, redaction and omission rules apply.
+The tree is bounded to depth 8, 4096 nodes, and 64 keys per mapping. Use
+`run.captures_outputs` before generating evidence solely for recording.
+
+`recorda.integrations.observations.observe_call` can associate a caller's
+chosen SMonitor catalog producers and optional Ackredit capture factory with
+this call. Diagnostics retain only delivered warning/error codes, approved
+source labels and severity, up to 128 events. Application routing, filters and
+handler replacement determine delivery. The operation ID in SMonitor's safe
+metadata also partitions duplicate grouping. Credits summarize native scoped
+uses, including descendant work. The summary retains up to 128 items and
+uses with overflow counts. Each integration reports its scope or a capture gap.
+
 ## Context and lifecycle boundaries
 
 - A second manual start in an active context raises before creating another journal.

@@ -17,6 +17,60 @@ class ScientificRecord:
     problems: list[str]
 
 
+@dataclass
+class OperationRecord:
+    """Snapshot of one call and its recorded descendants, in journal order."""
+
+    session_id: str
+    operation_id: str | None
+    status: str
+    operations: list[dict]
+    journal_path: Path
+    coverage: dict
+
+    def to_json(self, *, indent=2):
+        """Export portable facts. The local journal location stays with its owner."""
+        return json.dumps(
+            {
+                "schema": "recorda.operation/0.1",
+                "scope": "declared_boundaries",
+                "session_id": self.session_id,
+                "operation_id": self.operation_id,
+                "status": self.status,
+                "coverage": self.coverage,
+                "operations": self.operations,
+            },
+            allow_nan=False,
+            indent=indent,
+        )
+
+
+def inspect_operation(path, operation_id):
+    """Recover a call by its durable identity, including a failed or interrupted call."""
+    session = inspect(path)
+    selected = []
+    ids = set()
+    for operation in session.operations:
+        if operation["id"] == operation_id or operation["parent_id"] in ids:
+            ids.add(operation["id"])
+            selected.append(operation)
+    if not selected:
+        raise KeyError("operation ID is absent from the journal")
+    coverage = {
+        k: session.coverage[k]
+        for k in ("mode", "capture_policy", "known_gaps")
+        if k in session.coverage
+    }
+    return OperationRecord(
+        session.session_id,
+        operation_id,
+        selected[0]["status"],
+        selected,
+        Path(path).absolute(),
+        coverage,
+    )
+
+
 def inspect(path):
     """Inspect one experimental JSONL journal, retaining a detectable truncated tail."""
     lines = Path(path).read_bytes().splitlines(keepends=True)
